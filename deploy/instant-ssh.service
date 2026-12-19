@@ -1,0 +1,21 @@
+[Unit]
+Description=Instant SSH MCP gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=instant
+Group=instant
+WorkingDirectory=/opt/instant-ssh
+Environment=HOME=/home/instant
+EnvironmentFile=-/etc/instant-ssh.env
+ExecStart=/opt/instant-ssh/.venv/bin/instant-ssh
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
